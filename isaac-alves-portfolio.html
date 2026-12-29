@@ -3,56 +3,609 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Isaac Alves | LSAAK7S: O Arquiteto Digital</title>
-<meta name="description" content="Isaac Alves (lsaak7s), desenvolvedor focado em infra e sistemas, com expertise em React, Node.js e Docker.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0B09'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='bold' fill='%23C6F24E' text-anchor='middle'%3EIA%3C/text%3E%3C/svg%3E">
+<title>Isaac Alves — Desenvolvedor Full Stack</title>
+<meta name="description" content="Portfólio de Isaac Alves (lsaak7s), desenvolvedor full stack apaixonado por transformar ideias em interfaces modernas e funcionais.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0B09'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='bold' fill='%23C6F24E' text-anchor='middle'%3EIA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0A0B09;
-    --text:#EAEDE2;
-    --accent:#C6F24E;
+    --bg-soft:#0F110D;
+    --card:#131511;
+    --card-hover:#191C15;
     --border:#252A1F;
-    --radius:10px;
+    --border-strong:#3E4732;
+    --text:#EAEDE2;
+    --muted:#9AA28C;
+    --faint:#6E7661;
+    --accent:#C6F24E;
+    --accent-soft:rgba(198,242,78,.10);
+    --on-accent:#151B03;
+    --radius:16px;
+    --radius-sm:9px;
+    --font-display:"Space Grotesk",system-ui,-apple-system,sans-serif;
+    --font-mono:"IBM Plex Mono",ui-monospace,"Cascadia Code",monospace;
   }
-  body{background-color:var(--bg);color:var(--text);font-family:'Space Grotesk', system-ui;margin:0;padding:0;}
-  .container{max-width:800px;margin:40px auto;padding:30px;border:1px solid var(--border);border-radius:var(--radius);}
-  h1{color:var(--accent);text-align:center;margin-bottom:20px;}
-  h2{text-align:center;color:var(--text);margin-top:30px;}
-  a{color:var(--accent);text-decoration:none;}
-  a:hover{text-decoration:underline;}
-  .project-card{border:1px solid var(--border);padding:20px;margin-bottom:15px;border-radius:var(--radius);}
-  .project-card h3{margin-top:0;color:var(--text);}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-display);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* subtle dot-grid texture */
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:-1;
+    background-image:radial-gradient(rgba(198,242,78,.05) 1px,transparent 1px);
+    background-size:28px 28px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.25) 60%,rgba(0,0,0,.6));
+  }
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--font-mono)}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,11,9,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--font-mono);font-weight:500;font-size:15px;letter-spacing:.02em}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:13px;
+    border:1px solid var(--border-strong);border-radius:999px;
+    padding:8px 16px;color:var(--text);
+    transition:border-color .2s,background .2s;
+  }
+  .nav-cta:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .nav-cta svg{width:15px;height:15px}
+  @media (max-width:760px){.nav-links{display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:96px 0 88px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+  .kicker{
+    font-family:var(--font-mono);font-size:14px;color:var(--accent);
+    display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .kicker::before{content:"";width:28px;height:1px;background:var(--accent)}
+  h1{
+    font-size:clamp(44px,7.5vw,84px);
+    font-weight:700;line-height:1.02;letter-spacing:-.03em;
+    text-wrap:balance;
+  }
+  h1 .last{color:var(--accent)}
+  .type-line{
+    margin-top:20px;
+    font-family:var(--font-mono);font-size:clamp(15px,2vw,19px);
+    color:var(--muted);min-height:1.7em;
+  }
+  .type-line .cursor{
+    display:inline-block;width:9px;height:1.15em;background:var(--accent);
+    vertical-align:text-bottom;margin-left:3px;
+    animation:blink 1.05s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+  .hero-bio{margin-top:22px;color:var(--muted);font-size:17px;max-width:52ch;text-wrap:pretty}
+  .hero-bio strong{color:var(--text);font-weight:500}
+  .hero-actions{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--font-mono);font-size:14px;font-weight:500;
+    padding:13px 24px;border-radius:999px;
+    transition:transform .18s,background .2s,border-color .2s,color .2s;
+    min-height:44px;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-solid{background:var(--accent);color:var(--on-accent);border:1px solid var(--accent)}
+  .btn-solid:hover{background:#D3FA6B;transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--border-strong);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .btn svg{width:16px;height:16px}
+
+  /* terminal card */
+  .terminal{
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.7);
+    overflow:hidden;
+    font-family:var(--font-mono);font-size:13.5px;line-height:1.75;
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:12px 16px;border-bottom:1px solid var(--border);
+    color:var(--faint);font-size:12px;
+  }
+  .term-dot{width:11px;height:11px;border-radius:50%;background:var(--border-strong)}
+  .term-dot:first-child{background:#3E4732}
+  .term-title{margin-left:8px;letter-spacing:.04em}
+  .term-body{padding:18px 20px 22px}
+  .term-body .p{color:var(--accent)}
+  .term-body .cmd{color:var(--text)}
+  .term-body .out{color:var(--muted)}
+  .term-body .out b{color:var(--text);font-weight:500}
+  .term-body .row{margin-bottom:2px}
+  .term-body .gap{height:10px}
+  .term-cursor{display:inline-block;width:8px;height:1em;background:var(--accent);vertical-align:text-bottom;animation:blink 1.05s steps(1) infinite}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:88px 0}
+  .sec-head{margin-bottom:44px}
+  .sec-label{
+    font-family:var(--font-mono);font-size:13px;color:var(--accent);
+    letter-spacing:.08em;text-transform:uppercase;
+    display:block;margin-bottom:12px;
+  }
+  h2{font-size:clamp(30px,4.5vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+  .sec-sub{color:var(--muted);margin-top:12px;max-width:60ch;text-wrap:pretty}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+  /* ---------- SOBRE ---------- */
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+  .about-text p{color:var(--muted);font-size:17px;margin-bottom:18px;text-wrap:pretty}
+  .about-text p strong{color:var(--text);font-weight:500}
+  .facts{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:8px 0;font-family:var(--font-mono);font-size:13.5px;
+  }
+  .fact{
+    display:flex;justify-content:space-between;gap:16px;
+    padding:14px 22px;border-bottom:1px solid var(--border);
+  }
+  .fact:last-child{border-bottom:none}
+  .fact .k{color:var(--faint)}
+  .fact .v{color:var(--text);text-align:right}
+  .fact .v em{color:var(--accent);font-style:normal}
+
+  /* ---------- PROJETOS ---------- */
+  .featured{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:0;
+    background:var(--card);border:1px solid var(--border-strong);
+    border-radius:var(--radius);overflow:hidden;margin-bottom:28px;
+    transition:border-color .25s,transform .25s;
+  }
+  .featured:hover{border-color:var(--accent);transform:translateY(-3px)}
+  @media (max-width:860px){.featured{grid-template-columns:1fr}}
+  .featured-info{padding:36px 38px}
+  .badge{
+    display:inline-block;font-family:var(--font-mono);font-size:11.5px;
+    color:var(--accent);border:1px solid var(--accent);
+    border-radius:999px;padding:3px 12px;letter-spacing:.06em;
+    margin-bottom:18px;background:var(--accent-soft);
+  }
+  .badge.dim{color:var(--muted);border-color:var(--border-strong);background:transparent}
+  .featured h3{font-size:28px;font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
+  .featured p{color:var(--muted);font-size:15.5px;max-width:56ch;text-wrap:pretty}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .tag{
+    font-family:var(--font-mono);font-size:12px;color:var(--muted);
+    border:1px solid var(--border);border-radius:999px;padding:4px 12px;
+  }
+  .featured-links{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .link-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:13px;
+    border:1px solid var(--border-strong);border-radius:999px;
+    padding:9px 18px;transition:border-color .2s,color .2s;min-height:40px;
+  }
+  .link-pill:hover{border-color:var(--accent);color:var(--accent)}
+  .link-pill svg{width:14px;height:14px}
+  .featured-visual{
+    border-left:1px solid var(--border);
+    background:
+      radial-gradient(120% 100% at 100% 0%,var(--accent-soft),transparent 55%),
+      var(--bg-soft);
+    display:flex;align-items:center;justify-content:center;
+    padding:36px;font-family:var(--font-mono);
+  }
+  @media (max-width:860px){.featured-visual{border-left:none;border-top:1px solid var(--border)}}
+  .burger-art{font-size:15px;line-height:1.35;color:var(--muted);white-space:pre;text-align:center}
+  .burger-art .hl{color:var(--accent)}
+
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .proj{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px 26px 22px;display:flex;flex-direction:column;
+    transition:border-color .25s,transform .25s,background .25s;
+    position:relative;
+  }
+  .proj:hover{border-color:var(--border-strong);background:var(--card-hover);transform:translateY(-3px)}
+  .proj-idx{font-family:var(--font-mono);font-size:12px;color:var(--faint);margin-bottom:14px}
+  .proj h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  .proj h3 .arrow{color:var(--faint);transition:color .2s,transform .2s;font-size:15px}
+  .proj:hover h3 .arrow{color:var(--accent);transform:translate(3px,-3px)}
+  .proj p{color:var(--muted);font-size:14.5px;flex:1;text-wrap:pretty}
+  .proj .tags{margin-top:18px}
+  .proj .tag{font-size:11.5px}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .skill-group{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px;transition:border-color .25s;
+  }
+  .skill-group:hover{border-color:var(--border-strong)}
+  .skill-group h3{
+    font-family:var(--font-mono);font-size:13px;font-weight:500;
+    color:var(--accent);letter-spacing:.06em;text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    font-family:var(--font-mono);font-size:13px;color:var(--text);
+    border:1px solid var(--border-strong);border-radius:999px;
+    padding:6px 14px;transition:border-color .2s,background .2s,color .2s;
+  }
+  .chip:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+
+  /* ---------- CONTATO ---------- */
+  .contact{
+    border-top:1px solid var(--border);
+    background:
+      radial-gradient(90% 120% at 50% 120%,var(--accent-soft),transparent 60%),
+      var(--bg);
+  }
+  .contact-inner{max-width:720px}
+  .contact h2{font-size:clamp(34px,5.5vw,56px)}
+  .contact p{color:var(--muted);font-size:17px;margin-top:16px;text-wrap:pretty}
+  .contact-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .btn-big{padding:15px 28px;font-size:15px}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--border);padding:28px 0}
+  .foot-inner{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    font-family:var(--font-mono);font-size:12.5px;color:var(--faint);flex-wrap:wrap;
+  }
+  .foot-inner a:hover{color:var(--accent)}
 </style>
 </head>
 <body>
-  <h1>ISAAC ALVES | LSAAK7S</h1>
-  <h2>O Arquiteto Digital: Full Stack Alchemist</h2>
-  <p>Isaac Alves. Transformando ideias em interfaces modernas e funcionais. Focado em React, Node.js e soluções robustas como Docker e PostgreSQL.</p>
-  <a href=\"https://www.linkedin.com/in/lsaakalves\">LinkedIn</a> | <a href=\"https://github.com/lsaak7s\">GitHub</a>
-  
-  <h2>PROJETOS EM DESTAQUE</h2>
-  <div class=\"project-card\">
-    <h3>Burger + BurgerAPI</h3>
-    <p>Full stack de hamburgueria: React + Vite consumindo API REST Node.js. Um teste completo de minhas habilidades.</p>
-    <a href=\"https://github.com/lsaak7s/Burger\">Ver Front-end</a> | <a href=\"https://github.com/lsaak7s/BurgerAPI\">Ver Back-end</a>
-  </div>
 
-  <h2>REPOSITÓRIOS</h2>
-  <div class=\"project-card\">
-    <h3>Conversor de Moedas</h3>
-    <p>Conversão de moedas com câmbio na palma da mão. JavaScript.</p>
-    <a href=\"https://github.com/lsaak7s/ConversorDeMoedas\">Ver Projeto</a>
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">lsaak<span>7s</span></a>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#skills">Skills</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a class="nav-cta" href="https://github.com/lsaak7s" target="_blank" rel="noopener" aria-label="GitHub de Isaac Alves">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
   </div>
-  <div class=\"project-card\">
-    <h3>Gerador de CSS</h3>
-    <p>Gera código CSS automaticamente a partir de configurações visuais. JavaScript.</p>
-    <a href=\"https://github.com/lsaak7s/Gerador-CSS\">Ver Projeto</a>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Olá, eu sou</span>
+        <h1>Isaac <span class="last">Alves</span></h1>
+        <div class="type-line mono"><span id="typed"></span><span class="cursor" aria-hidden="true"></span></div>
+        <p class="hero-bio">
+          <strong>Desenvolvedor Full Stack</strong> apaixonado por transformar ideias em
+          interfaces modernas e funcionais. Hoje estudo <strong>React, JavaScript e Node.js</strong>,
+          desenvolvendo minhas habilidades em lógica de programação, APIs e desenvolvimento completo.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#projetos">Ver projetos
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/lsaakalves" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="terminal reveal" aria-hidden="true">
+        <div class="term-bar">
+          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+          <span class="term-title">isaac@dev — portfólio</span>
+        </div>
+        <div class="term-body">
+          <div class="row"><span class="p">$</span> <span class="cmd">whoami</span></div>
+          <div class="row out"><b>Isaac Alves</b> · lsaak7s</div>
+          <div class="gap"></div>
+          <div class="row"><span class="p">$</span> <span class="cmd">cat foco.txt</span></div>
+          <div class="row out">React · Node.js · APIs · Full Stack</div>
+          <div class="gap"></div>
+          <div class="row"><span class="p">$</span> <span class="cmd">stack --principais</span></div>
+          <div class="row out">javascript &nbsp;nodejs &nbsp;&nbsp;react &nbsp;&nbsp;vite</div>
+          <div class="row out">express &nbsp;&nbsp;mongodb &nbsp;postgres</div>
+          <div class="row out">docker &nbsp;&nbsp;&nbsp;prisma &nbsp;&nbsp;sequelize</div>
+          <div class="gap"></div>
+          <div class="row"><span class="p">$</span> <span class="term-cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">// 01 — Sobre</span>
+        <h2>Sobre mim</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Sou <strong>Isaac Alves</strong>, desenvolvedor full stack. Minha missão é simples:
+            <strong>transformar ideias em interfaces modernas e funcionais</strong> — do back-end
+            que sustenta a regra de negócio ao front-end que a pessoa usa todo dia.
+          </p>
+          <p>
+            Estou sempre aprendendo novas tecnologias. Hoje me dedico a <strong>React, JavaScript
+            e Node.js</strong>, evoluindo minha lógica de programação, construção de APIs e
+            arquitetura full stack — um projeto por vez.
+          </p>
+          <p>
+            Do cronômetro ao sistema de caixa, cada repositório aqui é um degrau: código real,
+            prática real e aprendizado contínuo.
+          </p>
+        </div>
+        <aside class="facts reveal" aria-label="Fatos rápidos">
+          <div class="fact"><span class="k">repositórios públicos</span><span class="v"><em>17</em></span></div>
+          <div class="fact"><span class="k">linguagens principais</span><span class="v">JavaScript · CSS · Shell</span></div>
+          <div class="fact"><span class="k">estudando agora</span><span class="v">React · Node.js · APIs</span></div>
+          <div class="fact"><span class="k">foco atual</span><span class="v">Burger API <em>(full stack)</em></span></div>
+          <div class="fact"><span class="k">lema</span><span class="v">"Sempre aprendendo novas tecnologias!"</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">// 02 — Projetos</span>
+        <h2>O que eu construí</h2>
+        <p class="sec-sub">Uma seleção dos meus repositórios — do primeiro script em JavaScript até aplicações full stack.</p>
+      </div>
+
+      <!-- destaque -->
+      <article class="featured reveal">
+        <div class="featured-info">
+          <span class="badge">★ Em destaque · Full Stack</span>
+          <h3>Burger + BurgerAPI</h3>
+          <p>
+            Aplicação full stack de hamburgueraria: front-end em <strong>React + Vite</strong>
+            consumindo uma <strong>API REST em Node.js</strong>. É o projeto que reúne tudo que
+            venho estudando — componentes, rotas, requisições e back-end na prática.
+          </p>
+          <div class="tags">
+            <span class="tag">React</span><span class="tag">Vite</span>
+            <span class="tag">Node.js</span><span class="tag">API REST</span>
+          </div>
+          <div class="featured-links">
+            <a class="link-pill" href="https://github.com/lsaak7s/Burger" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              Burger (front)
+            </a>
+            <a class="link-pill" href="https://github.com/lsaak7s/BurgerAPI" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              BurgerAPI (back)
+            </a>
+          </div>
+        </div>
+        <div class="featured-visual" aria-hidden="true">
+          <div class="burger-art">
+   <span class="hl">.──────────.</span>
+  <span class="hl">(____________)</span>
+   <span class="hl">\~~~~~~~~~~/</span>
+   <span class="hl"> [──────────]</span>
+   <span class="hl"> \~~~~~~~~~~/</span>
+   <span class="hl">  `──────────'</span>
+  <span class="hl">~ burger.fullstack ~</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- grid -->
+      <div class="proj-grid">
+        <a class="proj reveal" href="https://github.com/lsaak7s/ConversorDeMoedas" target="_blank" rel="noopener">
+          <div class="proj-idx">01</div>
+          <h3>Conversor de Moedas <span class="arrow">↗</span></h3>
+          <p>Conversão entre diferentes moedas, com câmbio na palma da mão.</p>
+          <div class="tags"><span class="tag">JavaScript</span></div>
+        </a>
+        <a class="proj reveal" href="https://github.com/lsaak7s/Gerador-CSS" target="_blank" rel="noopener">
+          <div class="proj-idx">02</div>
+          <h3>Gerador de CSS <span class="arrow">↗</span></h3>
+          <p>Gera código CSS automaticamente a partir de configurações visuais.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">CSS</span></div>
+        </a>
+        <a class="proj reveal" href="https://github.com/lsaak7s/JokenPo" target="_blank" rel="noopener">
+          <div class="proj-idx">03</div>
+          <h3>JokenPô <span class="arrow">↗</span></h3>
+          <p>Pedra, papel e tesoura contra o computador — lógica de jogo em prática.</p>
+          <div class="tags"><span class="tag">JavaScript</span></div>
+        </a>
+        <a class="proj reveal" href="https://github.com/lsaak7s/Desconto-do-caixa" target="_blank" rel="noopener">
+          <div class="proj-idx">04</div>
+          <h3>Sistema de Caixa <span class="arrow">↗</span></h3>
+          <p>Calcula descontos automaticamente — útil de verdade no dia a dia.</p>
+          <div class="tags"><span class="tag">JavaScript</span></div>
+        </a>
+        <a class="proj reveal" href="https://github.com/lsaak7s/Sorteio" target="_blank" rel="noopener">
+          <div class="proj-idx">05</div>
+          <h3>Sorteador <span class="arrow">↗</span></h3>
+          <p>Sorteio de números aleatórios com interface simples e direta.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">CSS</span></div>
+        </a>
+        <a class="proj reveal" href="https://github.com/lsaak7s/Cronometro" target="_blank" rel="noopener">
+          <div class="proj-idx">06</div>
+          <h3>Cronômetro <span class="arrow">↗</span></h3>
+          <p>Cronômetro com iniciar, pausar e reiniciar. Precisão de tempo real.</p>
+          <div class="tags"><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </a>
+        <a class="proj reveal" href="https://github.com/lsaak7s/Buscador-de-contrato" target="_blank" rel="noopener">
+          <div class="proj-idx">07 <span class="badge dim" style="margin:0 0 0 10px">em desenvolvimento</span></div>
+          <h3>Buscador de Contratos <span class="arrow">↗</span></h3>
+          <p>Busca e organização de contratos — projeto em desenvolvimento ativo.</p>
+          <div class="tags"><span class="tag">JavaScript</span></div>
+        </a>
+        <a class="proj reveal" href="https://github.com/lsaak7s/security-workflows" target="_blank" rel="noopener">
+          <div class="proj-idx">08</div>
+          <h3>Security Workflows <span class="arrow">↗</span></h3>
+          <p>Workflows de segurança em Shell — automação e DevSecOps.</p>
+          <div class="tags"><span class="tag">Shell</span><span class="tag">GitHub Actions</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">// 03 — Skills</span>
+        <h2>Ferramentas do dia a dia</h2>
+        <p class="sec-sub">O que eu uso para tirar ideias do papel — e o que estou aprendendo agora.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Front-end</h3>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span>
+            <span class="chip">JavaScript</span><span class="chip">React</span>
+            <span class="chip">Vite</span><span class="chip">Styled Components</span>
+            <span class="chip">React Router</span><span class="chip">Axios</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Back-end</h3>
+          <div class="chips">
+            <span class="chip">Node.js</span><span class="chip">Express</span>
+            <span class="chip">JWT</span><span class="chip">bcrypt</span>
+            <span class="chip">Yup</span><span class="chip">Multer</span>
+            <span class="chip">PropTypes</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Banco de dados</h3>
+          <div class="chips">
+            <span class="chip">MongoDB</span><span class="chip">Mongoose</span>
+            <span class="chip">PostgreSQL</span><span class="chip">Sequelize</span>
+            <span class="chip">Prisma</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Ferramentas</h3>
+          <div class="chips">
+            <span class="chip">Git</span><span class="chip">GitHub</span>
+            <span class="chip">Docker</span><span class="chip">Biome</span>
+            <span class="chip">ESLint</span><span class="chip">VS Code</span>
+            <span class="chip">Figma</span><span class="chip">Insomnia</span>
+            <span class="chip">npm / pnpm / yarn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="contact">
+    <div class="wrap contact-inner reveal">
+      <span class="sec-label">// 04 — Contato</span>
+      <h2>Vamos nos conectar</h2>
+      <p>
+        Estou sempre aberto a novos projetos, colaborações e boas conversas sobre tecnologia.
+        Manda uma mensagem — <span class="mono" style="color:var(--accent)">sempre aprendendo novas tecnologias!</span>
+      </p>
+      <div class="contact-actions">
+        <a class="btn btn-solid btn-big" href="https://github.com/lsaak7s" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          github.com/lsaak7s
+        </a>
+        <a class="btn btn-ghost btn-big" href="https://www.linkedin.com/in/lsaakalves" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+          linkedin.com/in/lsaakalves
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year">2026</span> Isaac Alves · lsaak7s</span>
+    <span>Desenvolvedor Full Stack — <a href="#top">voltar ao topo ↑</a></span>
   </div>
-  
-  <h2>HARD SKILLS</h2>
-  <p>React · Node.js · JavaScript · Docker · PostgreSQL · MongoDB</p>
+</footer>
+
+<script>
+  // ----- typing effect (hero) -----
+  (function(){
+    const phrases = [
+      "Desenvolvedor Full Stack",
+      "JavaScript | Node.js | React | Biome | Docker | Postgres",
+      "Sempre aprendendo novas tecnologias!"
+    ];
+    const el = document.getElementById("typed");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce){ el.textContent = phrases[0]; return; }
+    let pi = 0, ci = 0, deleting = false;
+    function tick(){
+      const phrase = phrases[pi];
+      if (!deleting){
+        ci++;
+        el.textContent = phrase.slice(0, ci);
+        if (ci === phrase.length){ deleting = true; setTimeout(tick, 1800); return; }
+        setTimeout(tick, 55 + Math.random()*45);
+      } else {
+        ci--;
+        el.textContent = phrase.slice(0, ci);
+        if (ci === 0){ deleting = false; pi = (pi+1) % phrases.length; setTimeout(tick, 350); return; }
+        setTimeout(tick, 28);
+      }
+    }
+    tick();
+  })();
+
+  // ----- reveal on scroll -----
+  (function(){
+    const items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)){ items.forEach(i => i.classList.add("visible")); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(i => io.observe(i));
+  })();
+
+  // ----- year -----
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
